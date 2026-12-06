@@ -40,11 +40,11 @@
 }
 
 .contact-form__field [aria-invalid='true'] {
-  border-color: #d93025;
+  border-color: var(--color-error);
 }
 
 .contact-form__error {
-  color: #d93025;
+  color: var(--color-error);
   font-size: 0.85rem;
 }
 

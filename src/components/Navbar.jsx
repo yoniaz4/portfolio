@@ -1,7 +1,8 @@
- import { useState } from 'react'
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { profile } from '../data/profile'
 import profilePhoto from '../assets/profile.jpg'
+import ThemeToggle from './ThemeToggle'
 import './Navbar.css'
 
 const links = [
@@ -25,32 +26,36 @@ export default function Navbar() {
   <span>{profile.name}</span>
 </NavLink>
 
-        <button
-          type="button"
-          className="navbar__toggle"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="main-menu"
-        >
-          {isOpen ? 'Close' : 'Menu'}
-        </button>
+        <div className="navbar__actions">
+          <nav
+            id="main-menu"
+            className={`navbar__links ${isOpen ? 'navbar__links--open' : ''}`}
+          >
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                className="navbar__link"
+                onClick={closeMenu}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
 
-        <nav
-          id="main-menu"
-          className={`navbar__links ${isOpen ? 'navbar__links--open' : ''}`}
-        >
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className="navbar__link"
-              onClick={closeMenu}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="navbar__toggle"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-controls="main-menu"
+          >
+            {isOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
     </header>
   )

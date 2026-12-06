@@ -1,7 +1,7 @@
 .process {
   padding: 2rem;
   margin-bottom: 3rem;
-  background: var(--color-text);
+   background: var(--color-panel-bg);
   color: #fff;
   border-radius: var(--radius);
 }

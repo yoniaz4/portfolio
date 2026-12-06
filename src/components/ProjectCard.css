@@ -24,8 +24,8 @@
 .project-card__tag {
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  background: #fff1e5;
-  color: #b34700;
+   background: var(--color-tag-bg);
+  color: var(--color-tag-text);
   font-size: 0.75rem;
   font-weight: 600;
 }

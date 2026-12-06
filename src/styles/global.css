@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   --color-bg: #f6f5f0;
   --color-surface: #ffffff;
   --color-text: #0f1b33;
@@ -6,8 +8,35 @@
   --color-accent: #ff7a1a;
   --color-border: #e2e0d8;
 
+  --color-nav-bg: rgba(246, 245, 240, 0.9);
+  --color-tag-bg: #fff1e5;
+  --color-tag-text: #b34700;
+  --color-error: #d93025;
+  --color-button-bg: #0f1b33;
+  --color-button-text: #ffffff;
+  --color-panel-bg: #0f1b33;
+
   --radius: 14px;
   --max-width: 1100px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0e1424;
+  --color-surface: #172036;
+  --color-text: #eef1f7;
+  --color-muted: #a3adc2;
+  --color-accent: #ff8f3d;
+  --color-border: #2a3550;
+
+  --color-nav-bg: rgba(14, 20, 36, 0.9);
+  --color-tag-bg: #3a2414;
+  --color-tag-text: #ffb27a;
+  --color-error: #ff6b61;
+  --color-button-bg: #eef1f7;
+  --color-button-text: #0e1424;
+  --color-panel-bg: #1b2745;
 }
 
 * {
@@ -21,6 +50,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -47,6 +77,6 @@ a {
 }
 
 .button--primary {
-  background: var(--color-text);
-  color: #fff;
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
 }
